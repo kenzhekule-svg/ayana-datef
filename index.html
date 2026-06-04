@@ -1,0 +1,527 @@
+<<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>Аянаға ❤️</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+
+margin:0;
+height:100vh;
+overflow:hidden;
+
+background:
+linear-gradient(135deg,#ff5fa2,#ffc3df);
+
+font-family:Arial;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+}
+
+
+
+.bg span{
+
+position:absolute;
+font-size:30px;
+
+animation:heart 7s linear infinite;
+
+}
+
+
+@keyframes heart{
+
+0%{
+transform:translateY(100vh) scale(.5);
+opacity:0;
+}
+
+50%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-10vh) scale(1.5);
+opacity:0;
+}
+
+}
+
+
+
+
+.card{
+
+width:380px;
+
+background:white;
+
+border-radius:35px;
+
+padding:30px;
+
+text-align:center;
+
+box-shadow:
+0 0 40px #ff1981;
+
+animation:show 1s;
+
+}
+
+
+
+@keyframes show{
+
+from{
+transform:scale(0) rotate(10deg);
+}
+
+to{
+transform:scale(1);
+}
+
+}
+
+
+
+
+.love{
+
+font-size:90px;
+
+animation:pulse 1s infinite;
+
+}
+
+
+@keyframes pulse{
+
+50%{
+transform:scale(1.25);
+}
+
+}
+
+
+
+
+h1{
+
+color:#ff1981;
+
+}
+
+
+
+p{
+
+font-size:18px;
+
+line-height:1.5;
+
+}
+
+
+
+button{
+
+border:none;
+
+border-radius:30px;
+
+padding:15px 25px;
+
+font-size:20px;
+
+margin:10px;
+
+cursor:pointer;
+
+}
+
+
+
+.yes{
+
+background:#ff1981;
+
+color:white;
+
+}
+
+
+
+.no{
+
+background:#ddd;
+
+}
+
+
+
+.choice{
+
+background:#ff75b5;
+
+color:white;
+
+}
+
+
+
+.map{
+
+display:block;
+
+background:#222;
+
+color:white;
+
+padding:12px;
+
+border-radius:25px;
+
+margin:10px;
+
+text-decoration:none;
+
+}
+
+
+
+
+.confetti{
+
+position:absolute;
+
+font-size:25px;
+
+animation:boom 2s linear;
+
+}
+
+
+@keyframes boom{
+
+from{
+
+transform:translateY(0);
+
+}
+
+to{
+
+transform:translateY(-500px);
+
+opacity:0;
+
+}
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="bg">
+
+<span style="left:10%">❤️</span>
+
+<span style="left:30%">💕</span>
+
+<span style="left:60%">❤️</span>
+
+<span style="left:80%">💖</span>
+
+</div>
+
+
+
+
+<div class="card">
+
+
+
+<div class="love">
+💌
+</div>
+
+
+
+
+<div id="one">
+
+
+<h1>
+Аяна жаным ❤️
+</h1>
+
+
+
+<p>
+
+Саған кішкентай ғана емес,
+ерекше ұсынысым бар 🥰
+
+<br><br>
+
+13 маусым күні сағат 18:00-де
+
+сені әдемі кездесу кешіне шақырамын ✨
+
+<br><br>
+
+Күліп, жақсы уақыт өткізіп,
+есте қалатын күн жасайық ❤️
+
+</p>
+
+
+
+<h2>
+Барасың ба? 😌
+</h2>
+
+
+
+<button class="yes"
+onclick="yes()">
+
+Ия ❤️
+
+</button>
+
+
+<button class="no"
+onmouseover="moveNo()"
+onclick="moveNo()">
+
+Жоқ 😢
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+<div id="two" style="display:none;">
+
+
+
+<div class="love">
+😍
+</div>
+
+
+
+<h1>
+Урааа ❤️
+</h1>
+
+
+<p>
+Теперь выбери 👇
+</p>
+
+
+
+
+<button class="choice"
+onclick="finish('Боулинг 🎳')">
+
+Боулинг 🎳
+
+</button>
+
+
+<a class="map"
+
+href="https://www.google.com/maps/search/?api=1&query=Е+565+3+Астана"
+
+target="_blank">
+
+📍 Боулинг 
+
+</a>
+
+
+
+
+
+
+<button class="choice"
+onclick="finish('Стрельба 🎯')">
+
+Стрельба 🎯
+
+</button>
+
+
+<a class="map"
+
+href="https://www.google.com/maps/search/?api=1&query=Жаханша+Досмухамедулы+20%2F6+Астана"
+
+target="_blank">
+
+📍 Стрельба 
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+
+<h2 id="end"></h2>
+
+
+
+</div>
+
+
+
+
+
+
+<script>
+
+
+
+
+function yes(){
+
+
+document.getElementById("one").style.display="none";
+
+
+document.getElementById("two").style.display="block";
+
+
+confetti();
+
+
+}
+
+
+
+
+function moveNo(){
+
+
+let b=document.querySelector(".no");
+
+
+b.style.position="fixed";
+
+
+b.style.left=Math.random()*80+"%";
+
+
+b.style.top=Math.random()*80+"%";
+
+
+}
+
+
+
+
+function finish(place){
+
+
+document.getElementById("two").style.display="none";
+
+
+
+document.getElementById("end").innerHTML=
+
+
+"Керемет таңдау 😍❤️<br><br>"+
+
+place+
+
+"<br><br>"+
+
+"сені асыға күтемін с любовью твой Ера 💖";
+
+
+
+confetti();
+
+
+}
+
+
+
+
+
+function confetti(){
+
+
+for(let i=0;i<20;i++){
+
+
+let c=document.createElement("div");
+
+
+c.className="confetti";
+
+
+c.innerHTML="❤️";
+
+
+c.style.left=Math.random()*100+"%";
+
+
+c.style.bottom="20px";
+
+
+document.body.appendChild(c);
+
+
+setTimeout(()=>c.remove(),2000);
+
+
+}
+
+
+}
+
+
+
+
+</script>
+
+
+
+
+</body>
+</html>
